@@ -1,0 +1,6 @@
+{
+  "name": "Canyon Dash",
+  "description": "A retro 16-bit pixel-art endless runner built for Android touch controls and offline play, featuring dynamic day-to-night desert mesas, double jump, slide, sand dash, unlockable runners, and synthesized chiptune audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

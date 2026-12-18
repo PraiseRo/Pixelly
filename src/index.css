@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-ui: "Silkscreen", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #1b263b;
+    font-family: var(--font-ui);
+  }
+}
+
+.pixel-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-frame {
+  box-shadow:
+    inset 0 0 0 2px #f2be63,
+    inset 0 0 0 4px rgba(20, 12, 20, 0.55),
+    0 0 0 2px #140c14,
+    0 10px 28px rgba(6, 3, 10, 0.65);
+}
+
+.pixel-btn {
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 245, 220, 0.35),
+    inset 0 -3px 0 0 rgba(16, 8, 16, 0.42),
+    0 0 0 2px #140c14,
+    0 4px 0 0 rgba(10, 5, 12, 0.72);
+  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1), filter 80ms ease;
+}
+
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 245, 220, 0.25),
+    inset 0 -1px 0 0 rgba(16, 8, 16, 0.42),
+    0 0 0 2px #140c14,
+    0 1px 0 0 rgba(10, 5, 12, 0.72);
+}
+
+.pixel-shadow-text {
+  text-shadow: 2px 2px 0 #140c14, -1px -1px 0 #140c14, 1px -1px 0 #140c14, -1px 1px 0 #140c14;
+}
+
+.pixel-title-shadow {
+  text-shadow: 0 4px 0 #5e1722, 4px 4px 0 #140c14, -2px -2px 0 #140c14, 2px -2px 0 #140c14, -2px 2px 0 #140c14, 0 0 24px rgba(255, 178, 72, 0.35);
+}
+
+@keyframes pixel-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-pixel-float {
+  animation: pixel-float 2.4s steps(4, end) infinite;
+}
+
+@keyframes landmark-banner {
+  0% { opacity: 0; transform: translateY(-6px); }
+  14% { opacity: 1; transform: translateY(0); }
+  78% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.animate-landmark-banner {
+  animation: landmark-banner 2.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-float,
+  .animate-landmark-banner {
+    animation: none;
+  }
+}
